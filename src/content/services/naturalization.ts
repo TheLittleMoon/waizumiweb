@@ -111,7 +111,7 @@ export const naturalization: ServiceDetail = {
     },
     {
       type: "h3",
-      text: "② Interview at the Legal Affairs Bureau (free!)",
+      text: "② Interview at the Legal Affairs Bureau (no additional fee)",
     },
     {
       type: "p",

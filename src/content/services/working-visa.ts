@@ -19,7 +19,7 @@ export const workingVisa: ServiceDetail = {
   blocks: [
     {
       type: "h2",
-      text: "Hiring a foreign job-changer",
+      text: "Hiring a foreign national who is changing employers",
     },
     {
       type: "p",
@@ -46,7 +46,7 @@ export const workingVisa: ServiceDetail = {
     },
     {
       type: "p",
-      text: "When you hire a foreign job-changer, applying to Immigration for a Certificate of Authorized Employment allows Immigration to review the duties at the new company. Obtaining that certificate makes the later application to extend the period of stay at expiry much simpler.",
+      text: "When you hire a foreign national who is changing employers, applying to Immigration for a Certificate of Authorized Employment allows Immigration to review the duties at the new company. Obtaining that certificate makes the later application to extend the period of stay much simpler.",
     },
     {
       type: "p",
@@ -63,7 +63,7 @@ export const workingVisa: ServiceDetail = {
     },
     {
       type: "p",
-      text: "When hiring a job-changer, you must notify Immigration Services Agency that the affiliated organization (organization of activity / contracting organization) has changed. This must be done within 14 days from the day the grounds arose.",
+      text: "When hiring a foreign national who is changing employers, you must notify the Immigration Services Agency that the affiliated organization (organization of activity / contracting organization) has changed. This must be done within 14 days after the change occurs.",
     },
 
     {

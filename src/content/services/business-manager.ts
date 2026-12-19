@@ -131,7 +131,7 @@ export const businessManager: ServiceDetail = {
     },
     {
       type: "p",
-      text: "The business must be proper, stable, and continuous. Enrollment in labor insurance and social insurance, payment of taxes and public dues, and any required licenses or permits are carefully checked. If management activity is largely outsourced so that the applicant’s own management roleality is weak, permission may be refused.",
+      text: "The business must be proper, stable, and continuous. Enrollment in labor insurance and social insurance, payment of taxes and public dues, and any required licenses or permits are carefully checked. If management activity is largely outsourced so that the applicant’s own management role is too weak, permission may be refused.",
     },
     {
       type: "p",

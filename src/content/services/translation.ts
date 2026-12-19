@@ -76,7 +76,7 @@ export const translation: ServiceDetail = {
     },
     {
       type: "p",
-      text: "A private document becomes treated as a public document when a notary at a notary office authenticates it and further authentication is obtained at the Legal Affairs Bureau.",
+      text: "A private document can be treated as a public document when a notary authenticates it and further authentication is obtained at the Legal Affairs Bureau.",
     },
     {
       type: "p",
@@ -89,7 +89,7 @@ export const translation: ServiceDetail = {
     },
     {
       type: "p",
-      text: "They are certifications by Japan’s Ministry of Foreign Affairs for public documents issued by Japanese government offices, municipalities, and similar bodies.",
+      text: "These are certifications issued by Japan’s Ministry of Foreign Affairs for public documents issued by Japanese government offices, municipalities, and similar bodies.",
     },
     {
       type: "p",
@@ -102,7 +102,7 @@ export const translation: ServiceDetail = {
     },
     {
       type: "p",
-      text: "Certification by the Ministry of Foreign Affairs under the Convention Abolishing the Requirement of Legalisation for Foreign Public Documents (Apostille Convention).",
+      text: "An Apostille is a certification issued by the Ministry of Foreign Affairs under the Convention Abolishing the Requirement of Legalisation for Foreign Public Documents (the Apostille Convention).",
     },
     {
       type: "p",

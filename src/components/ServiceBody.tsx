@@ -37,9 +37,11 @@ function groupBlocks(blocks: ServiceBlock[]): {
 function BlockList({
   blocks,
   locale,
+  faq = false,
 }: {
   blocks: ServiceBlock[];
   locale: Locale;
+  faq?: boolean;
 }) {
   return (
     <div className="space-y-4 text-base leading-relaxed text-ink-soft">
@@ -54,17 +56,21 @@ function BlockList({
           case "h3":
             {
               const isNumberedHeading = /^[①②③④⑤⑥⑦⑧⑨]/.test(block.text);
+              const questionMark = locale === "ja" ? "？" : "?";
+              const questionText = block.text.endsWith("？") || block.text.endsWith("?")
+                ? block.text
+                : `${block.text}${questionMark}`;
               return (
               <h3
                 key={i}
                 className={isNumberedHeading ? "pt-1 text-base font-semibold text-ink" : "font-logo pt-1 text-lg text-ink"}
               >
-                {block.text}
+                {faq ? `Q. ${questionText}` : block.text}
               </h3>
               );
             }
           case "p":
-            return <p key={i}>{block.text}</p>;
+            return <p key={i}>{faq ? `A. ${block.text}` : block.text}</p>;
           case "note":
             return (
               <p key={i} className="text-sm text-mute">
@@ -88,7 +94,7 @@ function BlockList({
                     {block.rows.map((row, rowIndex) => (
                       <tr key={rowIndex} className="align-top even:bg-paper-warm/50">
                         {row.map((cell, cellIndex) => (
-                          <td key={cellIndex} className="border-b border-line px-4 py-3 text-ink-soft last:border-b-0">
+                          <td key={cellIndex} className="border-b border-line px-4 py-3 text-ink-soft">
                             {cell}
                           </td>
                         ))}
@@ -237,7 +243,7 @@ export function ServiceBody({
               </button>
               {isOpen ? (
                 <div className="border-t border-rose/20 px-5 py-5">
-                  <BlockList blocks={section.blocks} locale={locale} />
+                  <BlockList blocks={section.blocks} locale={locale} faq={isFaq} />
                 </div>
               ) : null}
               </div>

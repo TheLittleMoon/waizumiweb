@@ -22,7 +22,7 @@ export const employeeManagement: ServiceDetail = {
     },
     {
       type: "p",
-      text: "First, when hiring a foreign job-changer, you must check their residence card and confirm that they hold a status of residence (working visa) under which your company may employ them.",
+      text: "First, when hiring a foreign national who is changing employers, you must check their residence card and confirm that they hold a status of residence under which your company may employ them.",
     },
     {
       type: "p",

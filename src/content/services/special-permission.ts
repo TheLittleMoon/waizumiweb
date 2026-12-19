@@ -22,7 +22,7 @@ export const specialPermission: ServiceDetail = {
     },
     {
       type: "p",
-      text: "There are four types of Special Permission to Stay. The law provides that permission may be granted when a person who filed an objection falls under any of them — but it remains the free discretion of the Minister of Justice, so falling under a type does not guarantee permission.",
+      text: "There are four types of Special Permission to Stay. The law provides that permission may be granted when a person who filed an objection falls under any of them, but the Minister of Justice has broad discretion, so falling under a type does not guarantee permission.",
     },
     {
       type: "p",

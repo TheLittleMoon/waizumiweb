@@ -242,10 +242,10 @@ export const services = [
   },
   {
     slug: "specified-skilled-worker",
-    titleEn: "Specified Skilled Worker",
-    titleJa: "特定技能",
-    blurbEn: "From hiring consultation through status-of-residence application.",
-    blurbJa: "特定技能外国人の雇用を申請までサポートする",
+    titleEn: "Specified Skilled Worker No. 1 and No. 2",
+    titleJa: "特定技能1号・特定技能2号",
+    blurbEn: "From hiring consultation through candidate introduction, status applications, and long-term employment.",
+    blurbJa: "外国人雇用の検討から人材紹介・在留資格申請・長期雇用までつなぎます",
   },
 ] as const;
 
@@ -391,12 +391,12 @@ export const fees = {
       ],
     },
     {
-      titleEn: "Specified Skilled Worker",
-      titleJa: "特定技能",
+      titleEn: "Specified Skilled Worker (No. 1 and No. 2)",
+      titleJa: "特定技能１号（※２号も同一料金）",
       rows: [
-        { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥100,000 (construction: ¥200,000)" },
-        { labelEn: "Change of status", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥100,000 (construction: ¥200,000)" },
-        { labelEn: "Extension of period of stay", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥50,000" },
+        { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥120,000 (construction: ¥200,000)" },
+        { labelEn: "Change of status", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥120,000 (construction: ¥200,000)" },
+        { labelEn: "Extension of period of stay", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥60,000" },
         { labelEn: "First specified-skilled-worker hire, one person", labelJa: "特定技能を初めて1名のみ受け入れる場合", fee: "¥150,000 (construction: ¥250,000)" },
         {
           labelEn: "Cancellation policy after work begins",
@@ -428,7 +428,7 @@ export const fees = {
       titleEn: "Permanent Residence",
       titleJa: "永住者",
       rows: [
-        { labelEn: "Permanent residence visa", labelJa: "永住者ビザ", fee: "¥200,000" },
+        { labelEn: "Permanent residence visa", labelJa: "永住者ビザ", fee: "¥220,000" },
         { labelEn: "Additional cohabiting family member", labelJa: "同居家族1名追加（同時に永住申請）", fee: "+¥50,000" },
         { labelEn: "Highly skilled professional deemed status", labelJa: "みなし高度専門職", fee: "+¥50,000" },
       ],
