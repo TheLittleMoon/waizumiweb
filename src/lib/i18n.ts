@@ -1,4 +1,17 @@
-export const locales = ["ja", "en"] as const;
+import translations from "@/content/zh-Hant/common.json";
+
+const chinese: Record<string, string> = translations;
+
+export function localized(locale: Locale, ja: string, en: string): string;
+export function localized(locale: Locale, ja: readonly string[], en: readonly string[]): readonly string[];
+export function localized(locale: Locale, ja: string | readonly string[], en: string | readonly string[]) {
+  if (locale === "en") return en;
+  if (locale === "ja") return ja;
+  const translate = (value: string) => chinese[value] ?? value;
+  return typeof ja === "string" ? translate(ja) : ja.map(translate);
+}
+
+export const locales = ["ja", "en", "zh-Hant"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "ja";
 
@@ -16,17 +29,18 @@ export function localePath(locale: Locale, path: string): string {
 
 /** Detect locale from a browser pathname (`/en/...` → en, else ja). */
 export function localeFromPathname(pathname: string): Locale {
+  if (pathname === "/zh-Hant" || pathname.startsWith("/zh-Hant/")) return "zh-Hant";
   if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
   return "ja";
 }
 
 /** Strip locale prefix to get the language-neutral path. */
 export function stripLocalePrefix(pathname: string): string {
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
-    return pathname.slice(3) || "/";
-  }
-  if (pathname === "/ja" || pathname.startsWith("/ja/")) {
-    return pathname.slice(3) || "/";
+  for (const locale of locales) {
+    const prefix = "/" + locale;
+    if (pathname === prefix || pathname.startsWith(prefix + "/")) {
+      return pathname.slice(prefix.length) || "/";
+    }
   }
   return pathname || "/";
 }
@@ -42,7 +56,7 @@ export function pickLocalized<T extends Record<string, unknown>>(
   locale: Locale,
   base: string,
 ): string {
-  const key = `${base}${locale === "ja" ? "Ja" : "En"}`;
-  const value = item[key];
-  return typeof value === "string" ? value : "";
+  const ja = item[base + "Ja"];
+  const en = item[base + "En"];
+  return localized(locale, typeof ja === "string" ? ja : "", typeof en === "string" ? en : "");
 }

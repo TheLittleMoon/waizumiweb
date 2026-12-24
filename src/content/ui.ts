@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import { localized, type Locale } from "@/lib/i18n";
 
 /**
  * UI chrome strings (nav extras, CTAs, form labels).
@@ -141,5 +141,5 @@ const ui = {
 export type UiKey = keyof typeof ui;
 
 export function t(locale: Locale, key: UiKey): string {
-  return ui[key][locale];
+  return localized(locale, ui[key].ja, ui[key].en);
 }

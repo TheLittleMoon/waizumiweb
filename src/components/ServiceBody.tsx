@@ -56,7 +56,7 @@ function BlockList({
           case "h3":
             {
               const isNumberedHeading = /^[①②③④⑤⑥⑦⑧⑨]/.test(block.text);
-              const questionMark = locale === "ja" ? "？" : "?";
+              const questionMark = locale !== "en" ? "？" : "?";
               const questionText = block.text.endsWith("？") || block.text.endsWith("?")
                 ? block.text
                 : `${block.text}${questionMark}`;
@@ -217,7 +217,7 @@ export function ServiceBody({
       <div className="space-y-3">
         {orderedSections.map((section, i) => {
           const isOpen = open[i] ?? false;
-          const isFaq = section.title === "よくあるご質問" || section.title === "Frequently asked questions";
+          const isFaq = section.title === "常見問題" || section.title === "よくあるご質問" || section.title === "Frequently asked questions";
           return (
             <div key={section.title}>
               <div className="overflow-hidden rounded-2xl bg-rose/15 ring-1 ring-rose/20">
@@ -253,7 +253,7 @@ export function ServiceBody({
                     href={localePath(locale, "/contact")}
                     className="inline-flex rounded-full bg-rose-deep px-7 py-3 text-base text-white transition hover:bg-rose"
                   >
-                    {locale === "ja" ? "特定技能について相談する" : "Talk to us about specified-skilled-worker hiring"}
+                    {locale === "zh-Hant" ? "諮詢特定技能聘僱事宜" : locale === "ja" ? "特定技能について相談する" : "Talk to us about specified-skilled-worker hiring"}
                   </Link>
                 </div>
               ) : null}

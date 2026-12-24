@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/SiteChrome";
@@ -70,10 +71,10 @@ export default async function ContactPage({ params }: Props) {
               {t(locale, "visit")}
             </p>
             <p className="mt-2 text-ink">
-              {locale === "ja" ? site.addressJa : site.addressEn}
+              {localized(locale, site.addressJa, site.addressEn)}
             </p>
             <p className="mt-3">
-              {locale === "ja" ? site.hoursJa : site.hoursEn}
+              {localized(locale, site.hoursJa, site.hoursEn)}
             </p>
           </div>
           <div>

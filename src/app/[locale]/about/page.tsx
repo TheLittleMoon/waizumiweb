@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -27,8 +28,8 @@ export default async function AboutPage({ params }: Props) {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow={t(locale, "aboutEyebrow")}
-            title={locale === "ja" ? profile.nameJa : profile.nameEn}
-            body={locale === "ja" ? profile.roleJa : profile.roleEn}
+            title={localized(locale, profile.nameJa, profile.nameEn)}
+            body={localized(locale, profile.roleJa, profile.roleEn)}
           />
         </div>
       </section>
@@ -38,7 +39,7 @@ export default async function AboutPage({ params }: Props) {
           <figure className="relative aspect-[3/4] overflow-hidden md:sticky md:top-28">
             <Image
               src="/TomomiWaizumi.avif"
-              alt={locale === "ja" ? profile.nameJa : profile.nameEn}
+              alt={localized(locale, profile.nameJa, profile.nameEn)}
               fill
               sizes="(max-width: 768px) 100vw, 320px"
               className="object-cover object-top"
@@ -51,7 +52,7 @@ export default async function AboutPage({ params }: Props) {
               {t(locale, "herStory")}
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
-              {locale === "ja" ? profile.bioJa : profile.bioEn}
+              {localized(locale, profile.bioJa, profile.bioEn)}
             </p>
           </div>
 
@@ -60,7 +61,7 @@ export default async function AboutPage({ params }: Props) {
               {t(locale, "credentials")}
             </h2>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink-soft">
-              {(locale === "ja" ? profile.credentialsJa : profile.credentialsEn).map((item) => (
+              {(localized(locale, profile.credentialsJa, profile.credentialsEn)).map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
@@ -69,7 +70,7 @@ export default async function AboutPage({ params }: Props) {
                 {t(locale, "office")}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                {locale === "ja" ? site.addressJa : site.addressEn}
+                {localized(locale, site.addressJa, site.addressEn)}
               </p>
             </div>
           </aside>

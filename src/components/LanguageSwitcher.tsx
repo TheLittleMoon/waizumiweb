@@ -31,7 +31,7 @@ export function LanguageSwitcher({
 
   return (
     <div
-      className="flex items-center gap-1.5 text-xs tracking-[0.14em]"
+      className="flex items-center gap-1 text-xs sm:gap-1.5 sm:tracking-[0.14em]"
       role="navigation"
       aria-label={t(active, "languageLabel")}
     >
@@ -53,6 +53,16 @@ export function LanguageSwitcher({
         aria-current={active === "en" ? "page" : undefined}
       >
         EN
+      </Link>
+      <span aria-hidden className={light ? "text-white/40" : "text-line"}>/</span>
+      <Link
+        href={switchLocalePath(pathname, "zh-Hant")}
+        hrefLang="zh-Hant"
+        lang="zh-Hant"
+        className={`whitespace-nowrap transition ${active === "zh-Hant" ? activeClass : base}`}
+        aria-current={active === "zh-Hant" ? "page" : undefined}
+      >
+        繁中
       </Link>
     </div>
   );

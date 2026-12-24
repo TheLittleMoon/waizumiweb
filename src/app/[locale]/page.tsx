@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export default async function HomePage({ params }: Props) {
         <Image
           src="/SaporoSunset.jpeg"
           alt={
-            locale === "ja"
+            locale === "zh-Hant" ? "夕陽下的大通公園、札幌市區與遠方山巒" : locale === "ja"
               ? "夕暮れの大通公園と札幌市街、遠景の山並み"
               : "Odori Park and central Sapporo at sunset, with mountains on the horizon"
           }
@@ -61,7 +62,7 @@ export default async function HomePage({ params }: Props) {
               {t(locale, "officeSubtitle")}
             </p>
             <p className="animate-rise-delay-2 mt-6 max-w-lg text-base leading-relaxed text-white/85 md:text-lg">
-              {locale === "ja" ? site.taglineJa : site.taglineEn}
+              {localized(locale, site.taglineJa, site.taglineEn)}
             </p>
             <p className="animate-rise-delay-2 mt-4 max-w-lg text-sm font-medium tracking-wide text-white md:text-base">
               {t(locale, "languageSupport")}
@@ -149,7 +150,7 @@ export default async function HomePage({ params }: Props) {
           <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden md:mx-0">
             <Image
               src="/TomomiWaizumi.avif"
-              alt={locale === "ja" ? profile.nameJa : profile.nameEn}
+              alt={localized(locale, profile.nameJa, profile.nameEn)}
               fill
               sizes="(max-width: 768px) 80vw, 320px"
               className="object-cover object-top"
@@ -160,13 +161,13 @@ export default async function HomePage({ params }: Props) {
               {t(locale, "meetPrincipal")}
             </p>
             <h2 className="font-logo mt-3 text-3xl text-ink md:text-4xl">
-              {locale === "ja" ? profile.nameJa : profile.nameEn}
+              {localized(locale, profile.nameJa, profile.nameEn)}
             </h2>
             <p className="mt-2 text-sm text-mute">
-              {locale === "ja" ? profile.roleJa : profile.roleEn}
+              {localized(locale, profile.roleJa, profile.roleEn)}
             </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft">
-              {locale === "ja" ? profile.bioJa : profile.bioEn}
+              {localized(locale, profile.bioJa, profile.bioEn)}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link

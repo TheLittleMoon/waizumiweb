@@ -1,5 +1,6 @@
 "use client";
 
+import { localized } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -38,14 +39,14 @@ export function Header({ locale }: { locale: Locale }) {
           : "border-b border-line/80 bg-white/90 shadow-[0_8px_30px_-20px_rgba(63,52,56,0.35)] backdrop-blur-md"
       }`}
     >
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-1 px-2 sm:gap-4 sm:px-5 py-4 md:px-8">
         <Link
           href={localePath(locale, "/")}
           className="group flex items-center gap-3"
         >
           <Image
             src={overHero ? "/waizumi-logo_white.png" : "/waizumi-logofinal.png"}
-            alt={locale === "ja" ? site.nameJa : site.nameEn}
+            alt={localized(locale, site.nameJa, site.nameEn)}
             width={48}
             height={32}
             className="h-8 w-auto sm:h-9"
@@ -71,7 +72,7 @@ export function Header({ locale }: { locale: Locale }) {
           />
           <a
             href={`tel:${site.phone.replaceAll("-", "")}`}
-            className={`hidden rounded-full px-3 py-2 text-sm transition lg:inline-flex ${
+            className={`hidden rounded-full px-3 py-2 text-sm transition xl:inline-flex ${
               overHero
                 ? "text-white/90 hover:text-white"
                 : "text-rose-deep hover:text-ink"
@@ -81,7 +82,7 @@ export function Header({ locale }: { locale: Locale }) {
           </a>
           <Link
             href={localePath(locale, "/contact")}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={`whitespace-nowrap rounded-full px-2 sm:px-4 py-2 text-sm font-medium transition ${
               overHero
                 ? "bg-white text-ink hover:bg-white/90"
                 : "bg-rose-deep text-white hover:bg-rose"

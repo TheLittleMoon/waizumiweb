@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/SiteChrome";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw } = await params;
   if (!isLocale(raw)) return {};
   return {
-    title: raw === "ja" ? privacy.titleJa : privacy.titleEn,
+    title: localized(raw, privacy.titleJa, privacy.titleEn),
   };
 }
 
@@ -22,14 +23,14 @@ export default async function PrivacyPage({ params }: Props) {
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
 
-  const title = locale === "ja" ? privacy.titleJa : privacy.titleEn;
-  const intro = locale === "ja" ? privacy.introJa : privacy.introEn;
+  const title = localized(locale, privacy.titleJa, privacy.titleEn);
+  const intro = localized(locale, privacy.introJa, privacy.introEn);
   const articleHeading =
-    locale === "ja" ? privacy.articleHeadingJa : privacy.articleHeadingEn;
-  const article = locale === "ja" ? privacy.articleJa : privacy.articleEn;
+    localized(locale, privacy.articleHeadingJa, privacy.articleHeadingEn);
+  const article = localized(locale, privacy.articleJa, privacy.articleEn);
   const policyHeading =
-    locale === "ja" ? privacy.policyHeadingJa : privacy.policyHeadingEn;
-  const points = locale === "ja" ? privacy.pointsJa : privacy.pointsEn;
+    localized(locale, privacy.policyHeadingJa, privacy.policyHeadingEn);
+  const points = localized(locale, privacy.pointsJa, privacy.pointsEn);
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { chineseBlocks, serviceText } from "@/content/zh-Hant/services";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -67,6 +68,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(raw)) return {};
   const service = getServiceBySlug(slug);
   if (!service) return {};
+  if (raw === "zh-Hant") return {
+    title: pickLocalized(service, raw, "metaTitle") || pickLocalized(service, raw, "title"),
+    description: pickLocalized(service, raw, "metaDescription") || pickLocalized(service, raw, "blurb"),
+  };
   return {
     title:
       raw === "ja"
@@ -86,6 +91,8 @@ export default async function ServiceDetailPage({ params }: Props) {
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
+  const blocks = locale === "zh-Hant" ? chineseBlocks(service.blocksJa)
+    : locale === "ja" ? service.blocksJa : service.blocks;
   const others = serviceDetails.filter((s) => s.slug !== service.slug);
   const references = collectReferences(service);
   const structuredData =
@@ -95,11 +102,9 @@ export default async function ServiceDetailPage({ params }: Props) {
           "@graph": [
             {
               "@type": "LegalService",
-              name: locale === "ja" ? service.titleJa : service.titleEn,
+              name: pickLocalized(service, locale, "title"),
               description:
-                locale === "ja"
-                  ? service.metaDescriptionJa
-                  : service.metaDescriptionEn,
+                pickLocalized(service, locale, "metaDescription"),
               telephone: "+81-11-206-1025",
               areaServed: "Sapporo, Hokkaido, Japan",
               url: `https://waizumiweb.vercel.app/${locale}/services/${service.slug}`,
@@ -113,7 +118,10 @@ export default async function ServiceDetailPage({ params }: Props) {
             },
             {
               "@type": "FAQPage",
-              mainEntity: (locale === "ja"
+              mainEntity: (locale === "zh-Hant" ? blocks.slice(blocks.findIndex(b => b.type === "h2" && b.text === "常見問題") + 1).flatMap((b, i, list) => {
+                const answer = list[i + 1];
+                return b.type === "h3" && answer?.type === "p" ? [[b.text + "？", answer.text]] : [];
+              }) : locale === "ja"
                 ? [
                     ["採用する外国人がまだ決まっていなくても相談できますか", "はい。必要に応じて提携する有料職業紹介事業者へおつなぎします。"],
                     ["登録支援機関が決まっていません", "必要に応じて、提携する登録支援機関と連携できます。"],
@@ -170,7 +178,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-3xl">
           <ServiceBody
-            blocks={locale === "ja" ? service.blocksJa : service.blocks}
+            blocks={blocks}
             locale={locale}
           />
 
@@ -187,7 +195,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="text-rose-deep underline decoration-rose/30 underline-offset-2 transition hover:decoration-rose"
                   >
-                    {ref.label}
+                    {locale === "zh-Hant" ? serviceText(ref.label) : ref.label}
                   </a>
                 </li>
               ))}
@@ -233,13 +241,13 @@ export default async function ServiceDetailPage({ params }: Props) {
             href={localePath(locale, "/contact")}
             className="flex-1 rounded-full bg-rose-deep px-3 py-3 text-center text-sm font-medium text-white"
           >
-            {locale === "ja" ? "相談する" : "Consult"}
+            {locale === "zh-Hant" ? "諮詢" : locale === "ja" ? "相談する" : "Consult"}
           </Link>
           <a
             href="tel:0112061025"
             className="flex-1 rounded-full border border-rose-deep px-3 py-3 text-center text-sm font-medium text-rose-deep"
           >
-            {locale === "ja" ? "電話する" : "Call"}
+            {locale === "zh-Hant" ? "致電" : locale === "ja" ? "電話する" : "Call"}
           </a>
         </div>
       ) : null}

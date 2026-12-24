@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HtmlLang } from "@/components/HtmlLang";
@@ -26,8 +27,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : defaultLocale;
-  const name = locale === "ja" ? site.nameJa : site.nameEn;
-  const description = locale === "ja" ? site.taglineJa : site.taglineEn;
+  const name = localized(locale, site.nameJa, site.nameEn);
+  const description = localized(locale, site.taglineJa, site.taglineEn);
 
   return {
     title: {
@@ -38,7 +39,7 @@ export async function generateMetadata({
     openGraph: {
       title: name,
       description,
-      locale: locale === "ja" ? "ja_JP" : "en_US",
+      locale: locale === "zh-Hant" ? "zh_TW" : locale === "ja" ? "ja_JP" : "en_US",
       type: "website",
     },
   };
@@ -53,7 +54,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <>
       <HtmlLang locale={locale} />
       <div aria-hidden className="paper-texture-bg" />
-      <div className="relative z-10">
+      <div lang={locale} className="relative z-10">
         <Header locale={locale} />
         <main>{children}</main>
         <Footer locale={locale} />

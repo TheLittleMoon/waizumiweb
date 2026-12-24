@@ -29,6 +29,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  [lang="zh-Hant"] {
+    --font-sans: var(--font-lora), "Songti TC", "Noto Serif TC", serif;
+    --font-logo: Futura, var(--font-jost), "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-family: var(--font-sans);
+  }
+
   ::selection {
     background: color-mix(in oklab, var(--color-rose) 28%, white);
   }

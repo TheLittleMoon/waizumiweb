@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CtaBand, SectionHeading } from "@/components/SiteChrome";
@@ -19,7 +20,7 @@ export default async function FeesPage({ params }: Props) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
-  const notes = locale === "ja" ? fees.notesJa : fees.notesEn;
+  const notes = localized(locale, fees.notesJa, fees.notesEn);
 
   return (
     <>
@@ -50,7 +51,7 @@ export default async function FeesPage({ params }: Props) {
                     {pickLocalized(row, locale, "label")}
                   </th>
                   <td className="py-4 text-ink">
-                    {locale === "ja" ? row.feeJa : row.fee}
+                    {localized(locale, row.feeJa, row.fee)}
                   </td>
                 </tr>
               ))}
@@ -93,8 +94,8 @@ export default async function FeesPage({ params }: Props) {
                       {pickLocalized(row, locale, "label")}
                     </td>
                     <td className="whitespace-pre-line break-words py-4 pr-4 text-ink">
-                      {locale === "ja" && "feeJa" in row && row.feeJa
-                        ? row.feeJa
+                      {"feeJa" in row && row.feeJa
+                        ? localized(locale, row.feeJa, row.fee)
                         : row.fee}
                     </td>
                   </tr>
@@ -109,7 +110,7 @@ export default async function FeesPage({ params }: Props) {
                 download
                 className="font-logo text-sm tracking-wide text-rose-deep underline decoration-rose/40 underline-offset-4 transition hover:decoration-rose"
               >
-                → {locale === "ja" ? section.downloadLabelJa : section.downloadLabelEn}
+                → {localized(locale, section.downloadLabelJa, section.downloadLabelEn)}
               </a>
             </p>
           ) : null}

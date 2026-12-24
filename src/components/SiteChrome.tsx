@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -36,10 +37,10 @@ export function Footer({ locale }: { locale: Locale }) {
             </div>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-soft">
-            {locale === "ja" ? site.taglineJa : site.taglineEn}
+            {localized(locale, site.taglineJa, site.taglineEn)}
           </p>
           <p className="mt-2 text-sm text-mute">
-            {locale === "ja" ? site.nameJa : site.nameEn}
+            {localized(locale, site.nameJa, site.nameEn)}
           </p>
           <div className="mt-6">
             <p className="mb-3 text-xs tracking-[0.2em] text-rose uppercase">
@@ -52,9 +53,9 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className="mb-3 text-xs tracking-[0.2em] text-rose uppercase">
             {t(locale, "visit")}
           </p>
-          <p>{locale === "ja" ? site.addressJa : site.addressEn}</p>
+          <p>{localized(locale, site.addressJa, site.addressEn)}</p>
           <p className="mt-4">
-            {locale === "ja" ? site.hoursJa : site.hoursEn}
+            {localized(locale, site.hoursJa, site.hoursEn)}
           </p>
         </div>
         <div className="text-sm leading-relaxed text-ink-soft">
@@ -92,7 +93,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="relative border-t border-line px-5 py-5 text-center text-xs text-mute md:px-8">
         <p>
           © {new Date().getFullYear()}{" "}
-          {locale === "ja" ? site.nameJa : site.nameEn}. {t(locale, "rights")}
+          {localized(locale, site.nameJa, site.nameEn)}. {t(locale, "rights")}
         </p>
         <p className="mt-2">
           <Link
