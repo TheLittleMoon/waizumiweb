@@ -99,7 +99,7 @@ export const naturalization: ServiceDetail = {
 
     {
       type: "h2",
-      text: "An administrative scrivener supports your naturalization application",
+      text: "How we support your naturalization application",
     },
     {
       type: "h3",
@@ -218,7 +218,7 @@ export const naturalization: ServiceDetail = {
     },
     {
       type: "p",
-      text: "このように、手続きだけだと永住に比べて帰化のほうが大変なのですが、1番大きな違いは永住は外国人のままですが、帰化は日本国籍を得て日本人になるということです。",
+      text: "このように、手続きだけだと永住に比べて帰化のほうが大変なのですが、一番大きな違いは永住は外国人のままですが、帰化は日本国籍を得て日本人になるということです。",
     },
     {
       type: "p",

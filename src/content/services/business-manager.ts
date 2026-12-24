@@ -19,10 +19,6 @@ export const businessManager: ServiceDetail = {
   ],
   blocks: [
     {
-      type: "lead",
-      text: "If you want to start a business in Japan, you need a Business Manager visa.",
-    },
-    {
       type: "note",
       text: "Landing criteria for Business Manager were substantially amended from 16 October 2025. The summary below reflects the amended criteria published by the Immigration Services Agency. Details and transitional measures should be confirmed with the office and Immigration before applying.",
     },
@@ -79,7 +75,7 @@ export const businessManager: ServiceDetail = {
     },
     {
       type: "h3",
-      text: "③ Scale of the business (about 30 million yen)",
+      text: "③ Scale of the business (at least 30 million yen)",
     },
     {
       type: "p",

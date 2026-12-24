@@ -60,7 +60,7 @@ export default async function AboutPage({ params }: Props) {
               {t(locale, "credentials")}
             </h2>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink-soft">
-              {profile.credentials.map((item) => (
+              {(locale === "ja" ? profile.credentialsJa : profile.credentialsEn).map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

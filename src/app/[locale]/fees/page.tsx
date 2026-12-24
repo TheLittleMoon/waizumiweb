@@ -43,26 +43,23 @@ export default async function FeesPage({ params }: Props) {
               <col className="w-[68%]" />
               <col className="w-[32%]" />
             </colgroup>
-            <thead>
-              <tr className="border-b border-line text-xs tracking-[0.14em] text-mute uppercase">
-                <th className="py-3 pr-4 font-medium">
-                  {t(locale, "serviceCol")}
-                </th>
-                <th className="py-3 font-medium">{t(locale, "feeCol")}</th>
-              </tr>
-            </thead>
             <tbody>
               {fees.consulting.map((row) => (
                 <tr key={row.labelEn} className="border-b border-line/70">
-                  <td className="py-4 pr-4 text-ink">
+                  <th scope="row" className="py-4 pr-4 font-normal text-ink">
                     {pickLocalized(row, locale, "label")}
+                  </th>
+                  <td className="py-4 text-ink">
+                    {locale === "ja" ? row.feeJa : row.fee}
                   </td>
-                  <td className="py-4 whitespace-nowrap text-ink">{row.fee}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+          {pickLocalized(fees, locale, "consultationNote")}
+        </p>
       </section>
 
       {fees.sections.map((section) => (

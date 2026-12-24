@@ -77,7 +77,7 @@ export const dependent: ServiceDetail = {
 
     {
       type: "h3",
-      text: "⑥ Documents proving the supporter’s occupation and income",
+      text: "Documents proving the supporter’s occupation and income",
     },
     {
       type: "h3",

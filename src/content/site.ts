@@ -332,16 +332,22 @@ export const processSteps = [
 export const profile = {
   nameEn: "Tomomi Waizumi",
   nameJa: "和泉 知美",
-  roleEn: "Principal, WAIZUMI Immigration Consulting Office",
+  roleEn: "Representative, WAIZUMI Immigration Consulting Office",
   roleJa: "行政書士わいずみともみ事務所 代表",
-  credentials: [
+  credentialsEn: [
+    "Japan Federation of Certified Administrative Procedures Legal Specialists Association (Registration No. 17010276)",
+    "Member of the Sapporo Branch, Hokkaido Certified Administrative Procedure Legal Specialists Association",
+    "Certified Administrative Procedures Legal Specialist Registered for Immigration Application Intermediary Services with the Sapporo Regional Immigration Services Bureau (Registration No. Satsu (Gyo) 17-26)",
+    "EIKEN Grade Pre-1",
+  ],
+  credentialsJa: [
     "日本行政書士会連合会（登録番号 第１７０１０２７６号）",
     "北海道行政書士会札幌支部所属",
     "札幌出入国在留管理局届出済申請取次行政書士 札（行）第17-26号",
     "英検準１級",
   ],
   bioEn:
-    "Originally from Obihiro. At 24, determined to speak English more confidently, she left office work for a short study period in the UK. There she formed friendships with students from around the world, discovered the richness of cross-cultural communication, and also felt how unsettling it can be to live abroad when language alone is not enough. She became an administrative scrivener to support foreign nationals with visa and residence matters—and continues that work today.",
+    "I’m originally from Obihiro. At 24, determined to speak English more confidently, I left my office job for a short study period in the UK. There I formed friendships with students from around the world, discovered the richness of cross-cultural communication, and also felt how unsettling it can be to live abroad when language alone is not enough. I became an administrative scrivener to support foreign nationals with visa and residence matters, and that remains the focus of my work today.",
   bioJa:
     "帯広市出身。２４歳のときに、もっと英語を話せるようになりたい！と一念発起し、OLを辞めてイギリスに短期留学。そこで世界各国の学生と親しくなり、異文化コミュニケーションの面白さを知ると同時に、言葉が万能ではない外国で暮らすことの心細さも経験。外国人のビザ手続き、在留のサポートをするために行政書士を目指し開業、現在に至る。",
 };
@@ -349,9 +355,6 @@ export const profile = {
 /** Fees from the client's updated fee sheet (all amounts before tax). */
 export const fees = {
   notesJa: [
-    "表示金額はすべて税別です。",
-    "ご来所、WEB会議（ZOOM等）によるご相談を承っております（要予約）。",
-    "ご相談後に正式に業務をご依頼いただいた場合は、お支払いいただいた相談料を報酬額から差し引きます。",
     "万一、不許可の場合は無料で１回まで再申請いたします（※不許可時点から6ヶ月以内の申請に限る）。",
     "着手金（2分の1）、成功報酬金（2分の1）にてご請求いたします。",
     "帰化許可申請及び永住許可申請は着手金（2分の1）、申請完了時（2分の1）にてご請求いたします。",
@@ -361,9 +364,6 @@ export const fees = {
     "英語及び中国語対応の追加料金は頂戴しません。",
   ],
   notesEn: [
-    "All amounts are before tax.",
-    "Consultations are available in person or by web meeting (such as Zoom) by appointment.",
-    "If you retain the office after a consultation, the consultation fee is deducted from the professional fee.",
     "If permission is refused, one re-application is free (provided it is filed within six months of the refusal).",
     "Fees are billed in two halves: an initial retainer and a success fee.",
     "Naturalization and permanent residence are billed half at engagement and half when the application is completed.",
@@ -372,12 +372,15 @@ export const fees = {
     "If the matter requires a different fee because of its volume, the amount will be presented in advance.",
     "There is no additional charge for English or Chinese support.",
   ],
+  consultationNoteJa: "※ご相談後に正式に業務をご依頼いただいた場合は、報酬額からお支払いいただいた相談料を差し引きます。",
+  consultationNoteEn: "Consultation fees waived if retained.",
   consulting: [
-    { labelEn: "Consultation (30 minutes)", labelJa: "相談（30分）", fee: "¥5,000 (before tax)" },
+    { labelEn: "Consultation (30 minutes)", labelJa: "相談（30分）", fee: "¥5,000", feeJa: "報酬額 ¥5,000（税別）" },
     {
       labelEn: "Consultation format",
       labelJa: "相談方法",
       fee: "In person / Web meeting (Zoom, etc.)",
+      feeJa: "ご来所、WEB会議（ZOOM等）",
     },
   ],
   sections: [
@@ -386,18 +389,18 @@ export const fees = {
       titleJa: "基本報酬（技人国、技能、日本人の配偶者等）",
       rows: [
         { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥150,000" },
-        { labelEn: "Change of status", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥150,000" },
-        { labelEn: "Extension of period of stay", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥50,000 (after job change: ¥130,000)" },
+        { labelEn: "Change of status (change to a different visa)", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥150,000" },
+        { labelEn: "Extension of period of stay (extend current visa)", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥50,000 (after job change: ¥130,000)", feeJa: "¥50,000（転職後の更新は¥130,000）" },
       ],
     },
     {
       titleEn: "Specified Skilled Worker (No. 1 and No. 2)",
       titleJa: "特定技能１号（※２号も同一料金）",
       rows: [
-        { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥120,000 (construction: ¥200,000)" },
-        { labelEn: "Change of status", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥120,000 (construction: ¥200,000)" },
-        { labelEn: "Extension of period of stay", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥60,000" },
-        { labelEn: "First specified-skilled-worker hire, one person", labelJa: "特定技能を初めて1名のみ受け入れる場合", fee: "¥150,000 (construction: ¥250,000)" },
+        { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥120,000 (construction: ¥200,000)", feeJa: "¥120,000（建築分野は¥200,000）" },
+        { labelEn: "Change of status (change to a different visa)", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥120,000 (construction: ¥200,000)", feeJa: "¥120,000（建築分野は¥200,000）" },
+        { labelEn: "Extension of period of stay (extend current visa)", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥60,000" },
+        { labelEn: "First specified-skilled-worker hire", labelJa: "特定技能を初めて1名のみ受け入れる場合", fee: "¥150,000 (construction: ¥250,000)", feeJa: "¥150,000（建築分野は¥250,000）" },
         {
           labelEn: "Cancellation policy after work begins",
           labelJa: "キャンセルポリシー（業務着手後）",
@@ -411,7 +414,7 @@ export const fees = {
       titleEn: "Registered Support Organization",
       titleJa: "登録支援機関",
       rows: [
-        { labelEn: "New registration application", labelJa: "登録支援機関申請（新規）", fee: "¥150,000 or ¥200,000 (depending on requirements)" },
+        { labelEn: "New registration application", labelJa: "登録支援機関申請（新規）", fee: "¥150,000 or ¥200,000 (depending on requirements)", feeJa: "¥150,000または¥200,000（選択する要件による）" },
         { labelEn: "Renewal application", labelJa: "登録支援機関申請（更新）", fee: "¥100,000" },
       ],
     },
@@ -419,9 +422,9 @@ export const fees = {
       titleEn: "Business Manager",
       titleJa: "経営・管理",
       rows: [
-        { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥250,000+ (quote based on workload)" },
-        { labelEn: "Change of status", labelJa: "在留資格変更許可申請", fee: "¥250,000+ (quote based on workload)" },
-        { labelEn: "Extension of period of stay", labelJa: "在留期間更新許可申請", fee: "¥100,000+ (quote based on workload)" },
+        { labelEn: "Certificate of Eligibility (invite from overseas)", labelJa: "在留資格認定証明書交付申請（海外から外国人を招へいする）", fee: "¥250,000+ (quote based on workload)", feeJa: "¥250,000+（業務量に応じてお見積もりいたします）" },
+        { labelEn: "Change of status (change to a different visa status)", labelJa: "在留資格変更許可申請（現在とは異なるビザに変更する）", fee: "¥250,000+ (quote based on workload)", feeJa: "¥250,000+（業務量に応じてお見積もりいたします）" },
+        { labelEn: "Extension of period of stay (extend current visa)", labelJa: "在留期間更新許可申請（現在のビザを延長する）", fee: "¥100,000+ (quote based on workload)", feeJa: "¥100,000+（業務量に応じてお見積もりいたします）" },
       ],
     },
     {
@@ -449,10 +452,10 @@ export const fees = {
       rows: [
         { labelEn: "Dependent visa (COE / change)", labelJa: "家族滞在ビザ（認定・変更）", fee: "¥80,000+" },
         { labelEn: "Dependent visa (extension)", labelJa: "家族滞在ビザ（更新）", fee: "¥40,000" },
-        { labelEn: "Temporary visitor visa", labelJa: "短期滞在ビザ（親族訪問・短期商用）", fee: "¥70,000+ (quote based on workload)" },
+        { labelEn: "Temporary visitor visa", labelJa: "短期滞在ビザ（親族訪問・短期商用）", fee: "¥70,000+ (quote based on workload)", feeJa: "¥70,000+（業務量に応じてお見積もりいたします）" },
         { labelEn: "Certificate of Authorized Employment (after job change)", labelJa: "就労資格証明書交付申請（転職あり）", fee: "¥80,000+" },
-        { labelEn: "Company establishment", labelJa: "会社設立", fee: "¥100,000 (quote based on workload)" },
-        { labelEn: "Judicial scrivener registration fee", labelJa: "登記申請を行う司法書士報酬", fee: "Charged separately" },
+        { labelEn: "Company establishment", labelJa: "会社設立", fee: "¥100,000 (quote based on workload)", feeJa: "¥100,000（業務量に応じてお見積もりいたします）" },
+        { labelEn: "Judicial scrivener registration fee", labelJa: "登記申請を行う司法書士報酬", fee: "Charged separately", feeJa: "別途かかります" },
       ],
     },
     {
@@ -466,7 +469,7 @@ export const fees = {
         { labelEn: "Previous refugee application", labelJa: "難民申請歴あり", fee: "+¥50,000" },
         { labelEn: "Statement document", labelJa: "説明文書作成", fee: "+¥50,000" },
         { labelEn: "Business plan", labelJa: "事業計画書作成", fee: "+¥100,000" },
-        { labelEn: "Proxy collection of documents", labelJa: "書類の代理収集", fee: "¥3,000 per document" },
+        { labelEn: "Proxy collection of documents", labelJa: "書類の代理収集", fee: "¥3,000 per document", feeJa: "1通¥3,000" },
       ],
     },
     {
@@ -479,7 +482,7 @@ export const fees = {
         {
           labelEn: "Foreign-document certification and Apostille agency service",
           labelJa: "外国文認証・アポスティーユ取得の代行サービス",
-          fee: "¥15,000 (before tax)",
+          fee: "¥15,000",
         },
       ],
     },

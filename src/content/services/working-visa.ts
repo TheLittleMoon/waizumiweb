@@ -19,55 +19,6 @@ export const workingVisa: ServiceDetail = {
   blocks: [
     {
       type: "h2",
-      text: "Hiring a foreign national who is changing employers",
-    },
-    {
-      type: "p",
-      text: "When hiring a foreign national who is changing employers, the following procedures apply:",
-    },
-    {
-      type: "ol",
-      items: [
-        "Application for a Certificate of Authorized Employment",
-        "Notification regarding the organization of activity",
-        "Notification regarding the contracting organization",
-      ],
-    },
-
-    {
-      type: "h3",
-      text: "① Application for a Certificate of Authorized Employment",
-    },
-    {
-      type: "link",
-      label: "Ministry of Justice — Certificate of Authorized Employment (online guide)",
-      href: "http://www.moj.go.jp/ONLINE/IMMIGRATION/16-9.html",
-      external: true,
-    },
-    {
-      type: "p",
-      text: "When you hire a foreign national who is changing employers, applying to Immigration for a Certificate of Authorized Employment allows Immigration to review the duties at the new company. Obtaining that certificate makes the later application to extend the period of stay much simpler.",
-    },
-    {
-      type: "p",
-      text: "If you do not apply for a Certificate of Authorized Employment, the next extension will typically require more supporting evidence — including a certificate of resignation from the previous employer. Review also takes longer, and in the worst case the extension may be refused.",
-    },
-    {
-      type: "p",
-      text: "However, if the period of stay is already close to expiry at the time of the job change, it is often better to wait for the extension procedure and prepare solid documents for permission within that extension application.",
-    },
-
-    {
-      type: "h3",
-      text: "② Notification regarding the organization of activity / ③ Notification regarding the contracting organization",
-    },
-    {
-      type: "p",
-      text: "When hiring a foreign national who is changing employers, you must notify the Immigration Services Agency that the affiliated organization (organization of activity / contracting organization) has changed. This must be done within 14 days after the change occurs.",
-    },
-
-    {
-      type: "h2",
       text: "What is a working visa?",
     },
     {
@@ -210,6 +161,55 @@ export const workingVisa: ServiceDetail = {
     {
       type: "p",
       text: "Part-time work hours for international students are fixed by regulation (as set out in the Immigration guidelines table). You must not employ them beyond those hours. Violations carry penalties for both the employer and the student. Employers may be charged with the offense of promoting illegal employment, so careful attention is required.",
+    },
+
+    {
+      type: "h2",
+      text: "Hiring a foreign national who is changing employers",
+    },
+    {
+      type: "p",
+      text: "When hiring a foreign national who is changing employers, the following procedures apply:",
+    },
+    {
+      type: "ol",
+      items: [
+        "Application for a Certificate of Authorized Employment",
+        "Notification regarding the organization of activity",
+        "Notification regarding the contracting organization",
+      ],
+    },
+
+    {
+      type: "h3",
+      text: "① Application for a Certificate of Authorized Employment",
+    },
+    {
+      type: "link",
+      label: "Ministry of Justice — Certificate of Authorized Employment (online guide)",
+      href: "http://www.moj.go.jp/ONLINE/IMMIGRATION/16-9.html",
+      external: true,
+    },
+    {
+      type: "p",
+      text: "When you hire a foreign national who is changing employers, applying to Immigration for a Certificate of Authorized Employment allows Immigration to review the duties at the new company. Obtaining that certificate makes the later application to extend the period of stay much simpler.",
+    },
+    {
+      type: "p",
+      text: "If you do not apply for a Certificate of Authorized Employment, the next extension will typically require more supporting evidence — including a certificate of resignation from the previous employer. Review also takes longer, and in the worst case the extension may be refused.",
+    },
+    {
+      type: "p",
+      text: "However, if the period of stay is already close to expiry at the time of the job change, it is often better to wait for the extension procedure and prepare solid documents for permission within that extension application.",
+    },
+
+    {
+      type: "h3",
+      text: "② Notification regarding the organization of activity / ③ Notification regarding the contracting organization",
+    },
+    {
+      type: "p",
+      text: "When hiring a foreign national who is changing employers, you must notify the Immigration Services Agency that the affiliated organization (organization of activity / contracting organization) has changed. This must be done within 14 days after the change occurs.",
     },
 
     {
@@ -626,6 +626,59 @@ export const workingVisa: ServiceDetail = {
     {
       type: "p",
       text: "尚、留学生のアルバイト時間は決められていますので、この時間を超えて雇用することはできません。違反すると、雇用主と留学生の双方に罰則があります。雇用主には不法就労助長罪が適用されますので十分に注意する必要があります。",
+    },
+
+    {
+      type: "h2",
+      text: "外国人の転職者を雇用したい",
+    },
+    {
+      type: "p",
+      text: "次の手続きが関係します。",
+    },
+    {
+      type: "ol",
+      items: [
+        "就労資格証明書交付申請",
+        "活動機関に関する届出",
+        "契約機関に関する届出",
+      ],
+    },
+
+    {
+      type: "h3",
+      text: "①就労資格証明書交付申請について",
+    },
+    {
+      type: "link",
+      label: "法務省 — 就労資格証明書交付申請",
+      href: "https://www.moj.go.jp/isa/applications/procedures/nyukan_procedure_16.html",
+      external: true,
+    },
+    {
+      type: "p",
+      text: "外国人の転職者を採用する場合、入国管理局に就労資格証明書交付申請を行って転職先の会社の業務についての審査をしてもらい、就労資格証明書を得ておけば、その後の在留期間満了時の在留期間更新申請の手続きが簡単になります。",
+    },
+    {
+      type: "p",
+      text: "就労資格証明書交付申請をしないでいると、次の更新の手続きの際、前職の退職証明書を含めた、より多くの立証資料を要求されることとなります。",
+    },
+    {
+      type: "p",
+      text: "また、審査にも時間がかかる上、最悪の場合、更新が不許可となることもありえます。",
+    },
+    {
+      type: "p",
+      text: "ただし、転職の時点で在留期間満了日が迫っているような場合は、更新の手続きを待ち、更新の手続きの中で、許可される書類をしっかりと準備していくほうが良いでしょう。",
+    },
+
+    {
+      type: "h3",
+      text: "②活動機関に関する届出／③契約機関に関する届出",
+    },
+    {
+      type: "p",
+      text: "転職者を採用する場合、出入国在留管理局に所属機関（活動機関／契約機関）の変更があったことを届け出なければなりません。これは、事由の生じた日から14日以内にすることとされています。",
     },
 
     {

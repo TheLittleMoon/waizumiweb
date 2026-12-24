@@ -8,11 +8,6 @@ export const specialPermission: ServiceDetail = {
   blurbJa: "オーバーステイ",
   blocks: [
     {
-      type: "lead",
-      text: "In cases of overstay: Special Permission to Stay.",
-    },
-
-    {
       type: "h2",
       text: "What is “Special Permission to Stay”?",
     },
@@ -54,7 +49,7 @@ export const specialPermission: ServiceDetail = {
     },
     {
       type: "p",
-      text: "In deciding whether to grant Special Permission to Stay, a comprehensive judgment is made for each individual case, taking into account the reason for wishing to stay, family situation, living situation, conduct, domestic and international circumstances, the need for humanitarian consideration, and further the impact on illegal stay in Japan, among other factors.",
+      text: "In deciding whether to grant Special Permission to Stay, a comprehensive judgment is made for each individual case, taking into account the reason for wishing to stay, family situation, living situation, conduct, domestic and international circumstances, the need for humanitarian consideration, and, furthermore, the impact of illegal stay in Japan, among other factors.",
     },
 
     {

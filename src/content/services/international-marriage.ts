@@ -50,7 +50,7 @@ export const internationalMarriage: ServiceDetail = {
     },
     {
       type: "p",
-      text: "Couples in situations like the following may face refusal. Please consult us once.",
+      text: "Couples in situations like the following may face refusal.",
     },
     {
       type: "ol",
