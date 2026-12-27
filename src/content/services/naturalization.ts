@@ -139,7 +139,7 @@ export const naturalization: ServiceDetail = {
     },
     {
       type: "p",
-      text: "When all documents are ready, we make an appointment and go to the Legal Affairs Bureau to submit the application. (The remaining balance is paid before filing.)",
+      text: "When all documents are ready, we make an appointment and go to the Legal Affairs Bureau to submit the application.",
     },
     {
       type: "h3",
@@ -316,10 +316,6 @@ export const naturalization: ServiceDetail = {
     {
       type: "p",
       text: "すべての書類の準備ができたら、予約の上、法務局に行き申請書類を提出します。",
-    },
-    {
-      type: "p",
-      text: "（申請の前に残金をお支払いいただきます。）",
     },
     {
       type: "h3",
